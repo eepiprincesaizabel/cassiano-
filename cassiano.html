@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Página de Exemplo</title>
+   
+</head>
+<body>
+
+    <h1>Explorando o Mundo da Programação</h1>
+
+    <p>O HTML (HyperText Markup Language) é a base de quase tudo o que vemos na internet. Com ele, definimos a estrutura de textos, imagens e dados que compõem um site moderno.</p>
+
+    <p><strong>Dica importante:</strong> Sempre mantenha seu código organizado e utilize tags semânticas para melhorar a acessibilidade.</p>
+
+    <h3>O que você vai aprender hoje:</h3>
+    <ul>
+        <li>Estrutura básica de tags</li>
+        <li>Como organizar dados em tabelas</li>
+        <li>Inserção de elementos multimídia</li>
+    </ul>
+<a href="https://www.google.com" target="_blank">Visite o Google</a>
+
+<a href="mailto:exemplo@email.com">Envie um e-mail</a>
+    <h3>Exemplo de Imagem</h3>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDvLkNV2zaamSCYheUlniLnltDeGaCx_BY3w&s" alt="Exemplo de imagem ilustrativa">
+
+    <h3>Cronograma de Estudos</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Linguagem</th>
+                <th>Função</th>
+                <th>Dificuldade</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td>HTML</td>
+                <td>Estrutura</td>
+                <td>Fácil</td>
+            </tr>
+            <tr>
+                <td>CSS</td>
+                <td>Estilo</td>
+                <td>Média</td>
+            </tr>
+            <tr>
+                <td>JavaScript</td>
+                <td>Interatividade</td>
+                <td>Alta</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <form id="meuFormulario">
+        
+        <label>qual e a sua comida favorita?</label>
+        <input type="text" name="comida" placeholder="digite aqui">
+        <button type="submit">enviar</button>
+
+    </form>
+<script>
+    function fazerPedido() {
+      let nomeDigitado = document.getElementById("campoNome").value;
+      let comidaDigitada = document.getElementById("campoComida").value;
+
+      fetch('https://sheetdb.io/api/v1/fqgoikvtp50ey', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          nome: nomeDigitado, 
+          comida: comidaDigitada 
+        })
+      })
+      .then(resposta => {
+        alert("Sucesso! (POST concluído - Verifique a Planilha)");
+        // Limpa os campos após enviar
+        document.getElementById("campoNome").value = "";
+        document.getElementById("campoComida").value = "";
+      });
+    }
+    function atualizarPedido() {
+  // 1. Pegamos quem queremos mudar e qual a comida nova
+  let nome = document.getElementById("nomeBusca").value;
+  let comidaNova = document.getElementById("comidaAtualizada").value;
+  
+  // 2. Colocamos o nome direto na URL para o SheetDB achar a linha!
+  let url = `https://sheetdb.io/api/v1/fqgoikvtp50ey/nome/${nome}`;
+  
+  // 3. Arrumamos a bandeja do garçom com a nova comida
+  let dadosNovos = {
+    comida: comidaNova
+  };
+
+  // 4. Chamamos o garçom passando o método PATCH
+  fetch(url, {
+    method: "PATCH", 
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dadosNovos) // O corpo da mensagem escondido
+  })
+  .then(resposta => {
+    alert("Prato atualizado com sucesso!");
+  });
+}
+
+function apagarPedido() {
+  // 1. Pegamos o nome de quem queremos apagar da planilha
+  let nome = document.getElementById("nomeBusca").value;
+  
+  // 2. O link exato apontando para a pessoa
+  let url = `https://sheetdb.io/api/v1/fqgoikvtp50ey/nome/${nome}`;
+
+  // 3. Chamamos o garçom e apenas gritamos: DELETE!
+  fetch(url, {
+    method: "DELETE"
+  })
+  .then(resposta => {
+    alert("Pedido cancelado e apagado da planilha!");
+  });
+}
+  var form = document.getElementById('meuFormulario');
+  
+  form.addEventListener("submit", e => {
+    e.preventDefault(); // Impede a página de recarregar
+    
+    // Fazendo o POST (Enviando o pedido para o garçom)
+    fetch('https://sheetdb.io/api/v1/fqgoikvtp50ey', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        "nome": document.getElementById("nomeAluno").value,
+        "comida": document.getElementById("comidaAlvo").value
+      })
+    })
+    .then(response => response.json())
+    .then(dados => {
+        alert("Sucesso! Olhe a sua planilha agora!");
+    });
+  });
+</script>
+<hr>
+<h3>Área de Controle: Atualizar ou Apagar</h3>
+
+<label>Quem você quer alterar/apagar?</label>
+<input type="text" id="nomeBusca" placeholder="Digite o nome exato (Ex: João)">
+
+<br><br>
+
+<label>Se for atualizar, qual a NOVA comida?</label>
+<input type="text" id="comidaAtualizada" placeholder="Nova comida">
+
+<br><br>
+<div class="caixa">
+    <h3>1. Fazer um Novo Pedido (POST)</h3>
+    
+    <label>Seu Nome:</label><br>
+    <input type="text" id="campoNome" placeholder="Ex: João"><br>
+    
+    <label>Comida Favorita:</label><br>
+    <input type="text" id="campoComida" placeholder="Ex: Pizza"><br>
+    
+    <button onclick="fazerPedido()">Salvar no Banco (POST)</button>
+  </div>
+<button onclick="atualizarPedido()">Atualizar (PATCH)</button>
+<button onclick="apagarPedido()">Apagar (DELETE)</button>
+</body>
+</html>

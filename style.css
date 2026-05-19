@@ -1,0 +1,43 @@
+h1{
+    color:blue;
+    font-size: 24px;
+     
+}
+p{color:darkgreen;
+        font-family: arial,sans-serif;
+        text-align: center;
+        line-height:1.5
+
+}
+img{width :600px;
+    border-radius: 15px; 
+    border:3px solid blanck;
+
+}
+ul{
+ list-style:nome;
+ padding:0;
+
+}
+li{
+ display: inline-block;
+ margin-right: 15px;
+
+}
+a{
+ text-decoration:none;
+ color:rgb(68, 0, 255);
+ font-weight: bold;
+}
+a:hover{
+    color:orange;
+    transition: 0.3s;
+
+}
+minha-imagem{
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+
+}
+ 
+
+
